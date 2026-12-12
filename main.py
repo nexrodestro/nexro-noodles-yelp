@@ -27,6 +27,8 @@ def output_path():
 
 
 def main():
+    if not 1 <= len(ENTRY) <= 199 or not ENTRY.strip():
+        raise ValueError("entry must be 1 to 199 non-whitespace characters")
     path = output_path()
     with open(path, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(ENTRY + "\n")
